@@ -1,6 +1,6 @@
 [Unit]
 Description=rpm-pm (Rust Process Manager) Daemon
-Documentation=https://github.com/tushar-at-nido/rpm-pm
+Documentation=https://github.com/Tushar-CodeSpace/rpm-pm
 After=network-online.target
 Wants=network-online.target
 

@@ -7,7 +7,7 @@ Thank you for your interest in contributing to `rpm`!
 1. Install the Rust toolchain (`1.91+` / `1.100+` recommended) via [rustup](https://rustup.rs/).
 2. Fork and clone the repository:
    ```bash
-   git clone https://github.com/tushar-at-nido/rpm-pm.git
+   git clone https://github.com/Tushar-CodeSpace/rpm-pm.git
    cd rpm-pm
    ```
 3. Run tests and build:

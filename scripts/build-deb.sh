@@ -45,8 +45,8 @@ Architecture: ${ARCH}
 Installed-Size: ${INSTALLED_SIZE_KB}
 Depends: libc6
 Recommends: gzip
-Maintainer: Tushar <tushar-at-nido@users.noreply.github.com>
-Homepage: https://github.com/tushar-at-nido/rpm-pm
+Maintainer: Tushar <tushar.codespace@gmail.com>
+Homepage: https://github.com/Tushar-CodeSpace/rpm-pm
 Description: Lightweight PM2-compatible Rust Process Manager
  Single-binary Linux process supervisor with a ratatui monit TUI,
  built-in daily and size-based log rotation, and embedded SQLite

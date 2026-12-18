@@ -28,8 +28,8 @@ Add the signed APT repository once:
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://tushar-at-nido.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
-echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-at-nido.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
+curl -fsSL https://tushar-codespace.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
+echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-codespace.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
 sudo apt update
 sudo apt install rpm-pm
 ```
@@ -43,13 +43,13 @@ sudo apt update && sudo apt upgrade
 ### 2. Cargo (Any Linux with Rust 1.91+)
 
 ```bash
-cargo install --git https://github.com/tushar-at-nido/rpm-pm.git
+cargo install --git https://github.com/Tushar-CodeSpace/rpm-pm.git
 ```
 
 ### 3. Build from Source
 
 ```bash
-git clone https://github.com/tushar-at-nido/rpm-pm.git
+git clone https://github.com/Tushar-CodeSpace/rpm-pm.git
 cd rpm-pm
 cargo test
 cargo install --path .

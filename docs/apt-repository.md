@@ -6,8 +6,8 @@
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://tushar-at-nido.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
-echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-at-nido.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
+curl -fsSL https://tushar-codespace.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
+echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-codespace.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
 sudo apt update
 sudo apt install rpm-pm
 ```
