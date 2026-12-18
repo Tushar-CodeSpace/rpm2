@@ -1,0 +1,51 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Fri, 18 Dec 2026 12:27:14 +0000
+Description: APT repository for rpm2 (Rust Process Manager)
+Label: rpm2
+Origin: rpm2
+Suite: stable
+MD5Sum:
+ 4a5cb0ff1ef22ff6e7ec309c36297db0              198 Release
+ 98dd728d8fee5eb322028d55b8e198e0              689 main/binary-amd64/Packages
+ d11ae7b99664beb03731b3dfd07a5686              507 main/binary-amd64/Packages.gz
+ 53244c7fc09df36381e223dd3875e7ed              689 main/binary-arm64/Packages
+ a17bdd2df261d335e8ce492333beae8d              507 main/binary-arm64/Packages.gz
+SHA1:
+ f6aca27de4be1d2634fd00820bc881e1cf01a507              198 Release
+ 78209d6e7e7a4850f42097fdadf6ff3107d34f47              689 main/binary-amd64/Packages
+ be567994c05eaeb062a805f2ad6aeb352ddf2947              507 main/binary-amd64/Packages.gz
+ d13a16c74e402c0e789d3e4d2d57e45eaa497606              689 main/binary-arm64/Packages
+ b378e294f589340714229a227be41b64192106b3              507 main/binary-arm64/Packages.gz
+SHA256:
+ 59b67a19591664be1f92d7c7a3fd2c3563934bae66f0e7da2d56f391e1cb056c              198 Release
+ 0c18fb33f660e0dfe4b916877672c4963d52550783bc6cce77d2b4394854f8d1              689 main/binary-amd64/Packages
+ e73c301e46ed17f8cf2d5cb16cf50a1185eb54cf5a5c4ef59ae3135fd5119f5a              507 main/binary-amd64/Packages.gz
+ 530277410b13fba00875aee2d43bcfa9ebb578c6473d782b15e30a20ae70fb6d              689 main/binary-arm64/Packages
+ 103a349159c82a6592c088b3fe38e20349a0877596f412ea9c4bbd57a79cec30              507 main/binary-arm64/Packages.gz
+SHA512:
+ c32fb44e22ae2935fcfd87a83cd2e405916a5ca2124a18be0181be1f026757d38a010f9e4bdcad171b9105eeac27d525e41d1899fbd9044cd1aa5c0c7eb1373a              198 Release
+ 644b40fcae5ba59e0902f1f848da15fb8bdff8b03639172057f36297f9bd3818d0c8a7de59d1ad0abec49aa62f97d6bbf5f8c2c6f72ca496f3c87a5e954b3dca              689 main/binary-amd64/Packages
+ 433b65effdad183e33e4b879295642f4beb5ad92e0ad9ba0ab2220bb3896100311dd12c8001ea1e319bded1d5066ed55bc796d50401f4a4b774a3c0cc3edab23              507 main/binary-amd64/Packages.gz
+ df0cc1517fbd715685403bfc33b2a01a9e78f994220b207ec79e291531a1d37b2bc8b1a319d5c44c082952342e47edb15784c24714f5fa81e5567516983fa271              689 main/binary-arm64/Packages
+ 916f7d55732f82a5145593070b19c713a0effe1a6a0ca87fb80072e70fa6980fce2b7f24bfee871a5ccccbe768f4804bce9bd08b29dd8bb00d41e19048ca89b5              507 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEOb2qLdlOeMo0IcPOMkdL1zCDYL4FAmslJqIACgkQMkdL1zCD
+YL5bqRAAtOuBfykLSPLkir49xZwx2Ale3D16N2iunmX7bWSTtsp5SkOoSySB0S4/
+zGGvz8eC4ndI9BzocCxCsK6LfzVtBRDH2Eu1z+bm24jAH/jwfZ+aG7mU3RC6ReL7
+dXzHInxPessL3cqedxQAGgZEIpX9oinBAtW+Q6xFNI5z6QdW2isVziPME0jwCduI
+UptA5wiR+vYGMpmT2+PB1cqIglsrmv8ofydyCn31FoupO1FWAVeQOmF/22GXxO8J
+vMV8mY1Ov4EikmaConq3DrYn/bkY91fc8mDH+5iF+4VW4JNn8Gs2m3JrBNrD1XK4
+tcknYRfhMzLks8qMqSqj83NYFtG+DczWVNRXgqrT2uB4gDmx80uykl4VYGO2k/+L
+7Hg/nr0WVX5bY41lfelDy6jmXuzXTYpuLYlUgsnzhyu7GoJAy3PIQzTAPBRdQ655
+gIFY/rxC0IUUagB/P86W9yaWG4zeUofBschgS+sED4/47rnC9S5ZYTjpcpECbakQ
+N/8z6iLH4E6xtZw0D397wFsyiSp/buTXdTeke7EVDWN8tIAKmvsYqLIaL/mUQLkP
+RWstY5KRecYzrhs9EDVoDX9CiXxGjZPgtjxqVTy7/7Xl54dyWmzltPY4e2aLNGiS
+TU2dtdQVgZ1YIhHZJV+rjET3T1vHJDYApA7VlSiVG84Gbt/WMKM=
+=7s37
+-----END PGP SIGNATURE-----

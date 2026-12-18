@@ -1,0 +1,20 @@
+Package: rpm2
+Version: 0.1.0
+Architecture: amd64
+Maintainer: Tushar <tushar.codespace@gmail.com>
+Installed-Size: 7328
+Depends: libc6
+Recommends: gzip
+Filename: pool/main/r/rpm2/rpm2_0.1.0_amd64.deb
+Size: 2395332
+MD5sum: 41d03ce35f0bc331cef707108fd4b7c6
+SHA1: 2a7bc9540a7d99f50048267e1371b490717c31c7
+SHA256: 6e722e607559c382e94215029e091549c4a0f3988b9ed5ce30aaf0aae196d743
+Section: admin
+Priority: optional
+Homepage: https://github.com/Tushar-CodeSpace/rpm2
+Description: Lightweight PM2-compatible Rust Process Manager
+ Single-binary Linux process supervisor with a ratatui monit TUI,
+ built-in daily and size-based log rotation, and embedded SQLite
+ per-instance environment management.
+
