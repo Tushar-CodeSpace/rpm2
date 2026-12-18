@@ -4,6 +4,14 @@
 
 ## Installing & Updating via `apt`
 
+Quick one-line setup:
+
+```bash
+curl -fsSL https://tushar-codespace.github.io/rpm2/install-apt.sh | sudo bash
+```
+
+Or configure the keyring and source list manually:
+
 ```bash
 sudo mkdir -p /etc/apt/keyrings
 curl -fsSL https://tushar-codespace.github.io/rpm2/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm2.gpg

@@ -41,7 +41,13 @@ See [Architecture & Process Supervision](docs/architecture.md) for details on Un
 
 ### 1. Debian / Ubuntu (`apt install` & `apt update`)
 
-Add the signed APT repository once:
+Quick setup (one line):
+
+```bash
+curl -fsSL https://tushar-codespace.github.io/rpm2/install-apt.sh | sudo bash
+```
+
+Or add the signed APT repository manually:
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
