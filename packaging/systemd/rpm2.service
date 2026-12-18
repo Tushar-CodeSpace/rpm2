@@ -1,14 +1,14 @@
 [Unit]
-Description=rpm-pm (Rust Process Manager) Daemon
-Documentation=https://github.com/Tushar-CodeSpace/rpm-pm
+Description=rpm2 (Rust Process Manager) Daemon
+Documentation=https://github.com/Tushar-CodeSpace/rpm2
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-StateDirectory=rpm-pm
-Environment=RPM_HOME=/var/lib/rpm-pm
-ExecStart=/usr/bin/rpm-pm __daemon
+StateDirectory=rpm2
+Environment=RPM_HOME=/var/lib/rpm2
+ExecStart=/usr/bin/rpm2 __daemon
 Restart=always
 RestartSec=2
 TimeoutStopSec=15s

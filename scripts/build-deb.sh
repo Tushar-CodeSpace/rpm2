@@ -17,7 +17,7 @@ if [ ! -f "$BINARY_PATH" ]; then
     exit 1
 fi
 
-PKG_NAME="rpm-pm"
+PKG_NAME="rpm2"
 DEB_FILE="${OUT_DIR}/${PKG_NAME}_${VERSION}_${ARCH}.deb"
 STAGE_DIR="$(mktemp -d)"
 trap 'rm -rf "$STAGE_DIR"' EXIT
@@ -30,7 +30,7 @@ mkdir -p \
     "$STAGE_DIR/usr/share/doc/${PKG_NAME}"
 
 install -m 0755 "$BINARY_PATH" "$STAGE_DIR/usr/bin/${PKG_NAME}"
-install -m 0644 packaging/systemd/rpm-pm.service "$STAGE_DIR/lib/systemd/system/rpm-pm.service"
+install -m 0644 packaging/systemd/rpm2.service "$STAGE_DIR/lib/systemd/system/rpm2.service"
 install -m 0644 README.md "$STAGE_DIR/usr/share/doc/${PKG_NAME}/README.md"
 install -m 0644 LICENSE "$STAGE_DIR/usr/share/doc/${PKG_NAME}/copyright"
 
@@ -46,7 +46,7 @@ Installed-Size: ${INSTALLED_SIZE_KB}
 Depends: libc6
 Recommends: gzip
 Maintainer: Tushar <tushar.codespace@gmail.com>
-Homepage: https://github.com/Tushar-CodeSpace/rpm-pm
+Homepage: https://github.com/Tushar-CodeSpace/rpm2
 Description: Lightweight PM2-compatible Rust Process Manager
  Single-binary Linux process supervisor with a ratatui monit TUI,
  built-in daily and size-based log rotation, and embedded SQLite
@@ -59,7 +59,7 @@ set -e
 if [ "$1" = "configure" ]; then
     if [ ! -e /usr/local/bin/rpm ] && [ ! -e /usr/bin/rpm ]; then
         mkdir -p /usr/local/bin
-        ln -s /usr/bin/rpm-pm /usr/local/bin/rpm
+        ln -s /usr/bin/rpm2 /usr/local/bin/rpm
     fi
 fi
 exit 0
@@ -69,7 +69,7 @@ cat > "$STAGE_DIR/DEBIAN/prerm" <<'EOF'
 #!/bin/sh
 set -e
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
-    if [ -L /usr/local/bin/rpm ] && [ "$(readlink /usr/local/bin/rpm)" = "/usr/bin/rpm-pm" ]; then
+    if [ -L /usr/local/bin/rpm ] && [ "$(readlink /usr/local/bin/rpm)" = "/usr/bin/rpm2" ]; then
         rm -f /usr/local/bin/rpm
     fi
 fi

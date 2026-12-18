@@ -52,5 +52,5 @@ jobs:
         run: |
           chmod +x scripts/build-deb.sh
           ./scripts/build-deb.sh 0.0.0-ci amd64 target/release/rpm dist
-          dpkg-deb --info dist/rpm-pm_0.0.0-ci_amd64.deb
-          dpkg-deb --contents dist/rpm-pm_0.0.0-ci_amd64.deb
+          dpkg-deb --info dist/rpm2_0.0.0-ci_amd64.deb
+          dpkg-deb --contents dist/rpm2_0.0.0-ci_amd64.deb

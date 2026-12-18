@@ -38,7 +38,7 @@ jobs:
           mkdir -p dist
           chmod +x scripts/build-deb.sh
           ./scripts/build-deb.sh "${GITHUB_REF_NAME}" "${{ matrix.arch }}" "target/${{ matrix.target }}/release/rpm" dist
-          tar -C "target/${{ matrix.target }}/release" -czf "dist/rpm-pm_${GITHUB_REF_NAME#v}_linux_${{ matrix.arch }}.tar.gz" rpm
+          tar -C "target/${{ matrix.target }}/release" -czf "dist/rpm2_${GITHUB_REF_NAME#v}_linux_${{ matrix.arch }}.tar.gz" rpm
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -78,7 +78,7 @@ jobs:
             gh release upload "${GITHUB_REF_NAME}" release-artifacts/* --clobber
           else
             gh release create "${GITHUB_REF_NAME}" release-artifacts/* \
-              --title "rpm-pm ${GITHUB_REF_NAME}" \
+              --title "rpm2 ${GITHUB_REF_NAME}" \
               --generate-notes
           fi
 
@@ -104,8 +104,8 @@ jobs:
           git -C "$APT_DIR" config user.name "github-actions[bot]"
           git -C "$APT_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          mkdir -p "$APT_DIR/pool/main/r/rpm-pm"
-          cp release-artifacts/*.deb "$APT_DIR/pool/main/r/rpm-pm/"
+          mkdir -p "$APT_DIR/pool/main/r/rpm2"
+          cp release-artifacts/*.deb "$APT_DIR/pool/main/r/rpm2/"
 
           for arch in amd64 arm64; do
             BIN_DIR="$APT_DIR/dists/stable/main/binary-${arch}"
@@ -116,13 +116,13 @@ jobs:
 
           cat > "$APT_DIR/apt-ftparchive.conf" <<'CONF'
           APT::FTPArchive::Release {
-            Origin "rpm-pm";
-            Label "rpm-pm";
+            Origin "rpm2";
+            Label "rpm2";
             Suite "stable";
             Codename "stable";
             Architectures "amd64 arm64";
             Components "main";
-            Description "APT repository for rpm-pm (Rust Process Manager)";
+            Description "APT repository for rpm2 (Rust Process Manager)";
           };
           CONF
 
@@ -137,13 +137,13 @@ jobs:
           cat > "$APT_DIR/index.html" <<'HTML'
           <!doctype html>
           <html lang="en">
-          <head><meta charset="utf-8"><title>rpm-pm APT Repository</title></head>
+          <head><meta charset="utf-8"><title>rpm2 APT Repository</title></head>
           <body style="font-family:monospace;max-width:760px;margin:40px auto;padding:0 16px;">
-            <h1>rpm-pm APT Repository</h1>
+            <h1>rpm2 APT Repository</h1>
             <pre>sudo mkdir -p /etc/apt/keyrings
-          curl -fsSL https://tushar-codespace.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
-          echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-codespace.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
-          sudo apt update &amp;&amp; sudo apt install rpm-pm</pre>
+          curl -fsSL https://tushar-codespace.github.io/rpm2/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm2.gpg
+          echo "deb [signed-by=/etc/apt/keyrings/rpm2.gpg] https://tushar-codespace.github.io/rpm2 stable main" | sudo tee /etc/apt/sources.list.d/rpm2.list
+          sudo apt update &amp;&amp; sudo apt install rpm2</pre>
           </body>
           </html>
           HTML

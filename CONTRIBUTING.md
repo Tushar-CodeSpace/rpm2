@@ -1,4 +1,4 @@
-# Contributing to rpm (`rpm-pm`)
+# Contributing to rpm (`rpm2`)
 
 Thank you for your interest in contributing to `rpm`!
 
@@ -7,8 +7,8 @@ Thank you for your interest in contributing to `rpm`!
 1. Install the Rust toolchain (`1.91+` / `1.100+` recommended) via [rustup](https://rustup.rs/).
 2. Fork and clone the repository:
    ```bash
-   git clone https://github.com/Tushar-CodeSpace/rpm-pm.git
-   cd rpm-pm
+   git clone https://github.com/Tushar-CodeSpace/rpm2.git
+   cd rpm2
    ```
 3. Run tests and build:
    ```bash

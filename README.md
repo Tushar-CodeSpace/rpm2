@@ -1,10 +1,10 @@
-# rpm (`rpm-pm`) — Rust Process Manager
+# rpm (`rpm2`) — Rust Process Manager
 
 A lightweight, PM2-compatible Linux process manager written in **Rust** for production servers, edge IPCs, and developer machines.
 
 `rpm` ships as a **single native binary** with zero runtime dependencies (no Node.js or Python required to run the supervisor), an interactive **`ratatui` `monit` TUI**, built-in **log rotation by default**, **SQLite-backed per-instance environment management**, and native **Debian/Ubuntu APT packaging**.
 
-> **Package Naming Note:** On Debian and Ubuntu, the package name `rpm` is reserved by the Red Hat Package Manager. This project is packaged as **`rpm-pm`**, installs `/usr/bin/rpm-pm`, and automatically links `/usr/local/bin/rpm` when no conflicting `rpm` binary exists.
+> **Package Naming Note:** On Debian and Ubuntu, the package name `rpm` is reserved by the Red Hat Package Manager. This project is packaged as **`rpm2`**, installs `/usr/bin/rpm2`, and automatically links `/usr/local/bin/rpm` when no conflicting `rpm` binary exists.
 
 ---
 
@@ -28,10 +28,10 @@ Add the signed APT repository once:
 
 ```bash
 sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://tushar-codespace.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
-echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-codespace.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
+curl -fsSL https://tushar-codespace.github.io/rpm2/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm2.gpg
+echo "deb [signed-by=/etc/apt/keyrings/rpm2.gpg] https://tushar-codespace.github.io/rpm2 stable main" | sudo tee /etc/apt/sources.list.d/rpm2.list
 sudo apt update
-sudo apt install rpm-pm
+sudo apt install rpm2
 ```
 
 Future releases update seamlessly with standard `apt`:
@@ -43,14 +43,14 @@ sudo apt update && sudo apt upgrade
 ### 2. Cargo (Any Linux with Rust 1.91+)
 
 ```bash
-cargo install --git https://github.com/Tushar-CodeSpace/rpm-pm.git
+cargo install --git https://github.com/Tushar-CodeSpace/rpm2.git
 ```
 
 ### 3. Build from Source
 
 ```bash
-git clone https://github.com/Tushar-CodeSpace/rpm-pm.git
-cd rpm-pm
+git clone https://github.com/Tushar-CodeSpace/rpm2.git
+cd rpm2
 cargo test
 cargo install --path .
 ```
@@ -106,7 +106,7 @@ Example `rpm ls` output:
 
 ## Comparison with Other Process Managers
 
-| Feature | **rpm (`rpm-pm`)** | **PM2** | **systemd** | **supervisord** | **Forever** | **Overmind / Foreman** |
+| Feature | **rpm (`rpm2`)** | **PM2** | **systemd** | **supervisord** | **Forever** | **Overmind / Foreman** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Implementation / Runtime** | Native Rust binary (zero runtime deps) | Node.js (requires Node + npm) | C (OS init system, root/user unit) | Python (requires Python runtime) | Node.js | Go / Ruby (dev Procfile runner) |
 | **Daemon Memory Footprint** | ~3–8 MB RSS | ~60–120 MB RSS | Part of OS init | ~25–45 MB RSS | ~50+ MB RSS | ~10–25 MB RSS |
@@ -119,11 +119,11 @@ Example `rpm ls` output:
 | **Multi-Instance / Scaling** | `instances`, `scale`, rolling `reload` (independent OS processes) | Native V8 `cluster` shared TCP socket | Template units (`app@.service`) | `numprocs` | Single process | `formation` flags |
 | **Memory Limit Auto-Restart** | Built-in (`--max-memory-restart`) | Built-in | `MemoryMax=` (OOM kill + `Restart=`) | Requires `superlance` plugin | No | No |
 | **File Watch Hot-Reload** | Built-in (`--watch`, debounced inotify) | Built-in (`--watch`) | `systemd.path` unit | No | `--watch` | No |
-| **APT Repository Install** | Yes (`apt install rpm-pm`) | Needs Node.js + `npm i -g pm2` | Built into Linux distros | `apt install supervisor` | `npm i -g forever` | Manual / Homebrew |
+| **APT Repository Install** | Yes (`apt install rpm2`) | Needs Node.js + `npm i -g pm2` | Built into Linux distros | `apt install supervisor` | `npm i -g forever` | Manual / Homebrew |
 
 ### Honest Trade-offs — When to Choose What
 
-- **Choose `rpm` (`rpm-pm`)** when you want PM2's developer ergonomics (`rpm start`, `rpm ls`, `rpm logs`, `rpm monit`, `ecosystem.config.json`) in a **tiny native Rust binary** without installing Node.js on edge IPCs/servers, with **built-in logrotate** and **SQLite env management** out of the box.
+- **Choose `rpm` (`rpm2`)** when you want PM2's developer ergonomics (`rpm start`, `rpm ls`, `rpm logs`, `rpm monit`, `ecosystem.config.json`) in a **tiny native Rust binary** without installing Node.js on edge IPCs/servers, with **built-in logrotate** and **SQLite env management** out of the box.
 - **Choose `PM2`** if you specifically rely on Node.js's built-in V8 `cluster` module sharing a single TCP port across workers without `SO_REUSEPORT`.
 - **Choose `systemd`** for core OS infrastructure requiring cgroup v2 resource quotas, socket activation, or security sandboxing (`ProtectSystem=`, namespaces)—or run `rpm __daemon` *inside* a single `systemd` service (`rpm startup`) to combine OS-level boot reliability with fast app-level deployments.
 - **Choose `Overmind` / `Foreman`** strictly for local `Procfile` development sessions rather than long-running background server supervision.
