@@ -1,0 +1,19 @@
+{
+  "apps": [
+    {
+      "name": "api",
+      "script": "/usr/bin/python3",
+      "args": ["-m", "http.server", "8002"],
+      "instances": 1,
+      "exec_mode": "fork",
+      "watch": false,
+      "max_memory_restart": "256M",
+      "env": {
+        "APP_ENV": "development"
+      },
+      "env_production": {
+        "APP_ENV": "production"
+      }
+    }
+  ]
+}

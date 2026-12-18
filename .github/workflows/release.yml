@@ -1,0 +1,150 @@
+name: Release & APT Repository
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            target: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            target: aarch64-unknown-linux-gnu
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Build .deb and tarball
+        run: |
+          mkdir -p dist
+          chmod +x scripts/build-deb.sh
+          ./scripts/build-deb.sh "${GITHUB_REF_NAME}" "${{ matrix.arch }}" "target/${{ matrix.target }}/release/rpm" dist
+          tar -C "target/${{ matrix.target }}/release" -czf "dist/rpm-pm_${GITHUB_REF_NAME#v}_linux_${{ matrix.arch }}.tar.gz" rpm
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/*
+
+  publish:
+    name: Publish GitHub Release & APT Repo
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install APT repo tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev apt-utils gnupg
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: release-artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        run: |
+          cd release-artifacts
+          sha256sum * > SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" release-artifacts/* \
+            --title "rpm-pm ${GITHUB_REF_NAME}" \
+            --generate-notes
+
+      - name: Import APT GPG Signing Key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+
+      - name: Build & Push Signed APT Repository (gh-pages)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          APT_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --branch gh-pages --single-branch "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$APT_DIR"
+          else
+            git init "$APT_DIR"
+            git -C "$APT_DIR" checkout -b gh-pages
+            git -C "$APT_DIR" remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+
+          mkdir -p "$APT_DIR/pool/main/r/rpm-pm"
+          cp release-artifacts/*.deb "$APT_DIR/pool/main/r/rpm-pm/"
+
+          for arch in amd64 arm64; do
+            BIN_DIR="$APT_DIR/dists/stable/main/binary-${arch}"
+            mkdir -p "$BIN_DIR"
+            (cd "$APT_DIR" && dpkg-scanpackages --multiversion --arch "$arch" pool/ > "dists/stable/main/binary-${arch}/Packages")
+            gzip -k -f "$BIN_DIR/Packages"
+          done
+
+          cat > "$APT_DIR/apt-ftparchive.conf" <<'CONF'
+          APT::FTPArchive::Release {
+            Origin "rpm-pm";
+            Label "rpm-pm";
+            Suite "stable";
+            Codename "stable";
+            Architectures "amd64 arm64";
+            Components "main";
+            Description "APT repository for rpm-pm (Rust Process Manager)";
+          };
+          CONF
+
+          (cd "$APT_DIR" && apt-ftparchive -c apt-ftparchive.conf release dists/stable > dists/stable/Release)
+          rm -f "$APT_DIR/apt-ftparchive.conf"
+
+          rm -f "$APT_DIR/dists/stable/Release.gpg" "$APT_DIR/dists/stable/InRelease"
+          gpg --batch --yes --armor --detach-sign -o "$APT_DIR/dists/stable/Release.gpg" "$APT_DIR/dists/stable/Release"
+          gpg --batch --yes --clearsign -o "$APT_DIR/dists/stable/InRelease" "$APT_DIR/dists/stable/Release"
+          gpg --batch --yes --armor --export > "$APT_DIR/KEY.gpg"
+
+          cat > "$APT_DIR/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>rpm-pm APT Repository</title></head>
+          <body style="font-family:monospace;max-width:760px;margin:40px auto;padding:0 16px;">
+            <h1>rpm-pm APT Repository</h1>
+            <pre>sudo mkdir -p /etc/apt/keyrings
+          curl -fsSL https://tushar-at-nido.github.io/rpm-pm/KEY.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/rpm-pm.gpg
+          echo "deb [signed-by=/etc/apt/keyrings/rpm-pm.gpg] https://tushar-at-nido.github.io/rpm-pm stable main" | sudo tee /etc/apt/sources.list.d/rpm-pm.list
+          sudo apt update &amp;&amp; sudo apt install rpm-pm</pre>
+          </body>
+          </html>
+          HTML
+
+          touch "$APT_DIR/.nojekyll"
+          git -C "$APT_DIR" add -A
+          git -C "$APT_DIR" commit -m "Publish APT repository for ${GITHUB_REF_NAME}" || true
+          git -C "$APT_DIR" push -u origin gh-pages

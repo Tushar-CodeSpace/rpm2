@@ -1,0 +1,10 @@
+/target
+dist/
+*.deb
+*.changes
+*.buildinfo
+*.db
+*.db-wal
+*.db-shm
+*.log
+.DS_Store

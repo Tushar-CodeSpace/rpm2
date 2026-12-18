@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in rpm
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear description of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Commands, ecosystem.config.json snippet, and expected vs actual output.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS/Distro, architecture (amd64/arm64), and output of `rpm --version`.
+      placeholder: "Ubuntu 24.04 x86_64, rpm 0.1.0"
+    validations:
+      required: true

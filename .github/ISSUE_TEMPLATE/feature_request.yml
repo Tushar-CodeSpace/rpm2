@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new feature or enhancement for rpm
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or operational need does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Suggested CLI flags, TUI interaction, or configuration shape.
+    validations:
+      required: true
