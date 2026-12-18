@@ -1,6 +1,13 @@
-# rpm (`rpm2`) — Rust Process Manager
+<p align="center">
+  <img src="docs/images/hero-banner.png" alt="rpm (rpm2) — Native Rust Linux Process Manager" width="100%">
+</p>
 
-A lightweight, PM2-compatible Linux process manager written in **Rust** for production servers, edge IPCs, and developer machines.
+<h1 align="center">rpm (<code>rpm2</code>) — Rust Process Manager</h1>
+
+<p align="center">
+  A lightweight, PM2-compatible Linux process manager written in <strong>Rust</strong> for production servers, edge IPCs, and developer machines.<br>
+  Zero runtime dependencies · Interactive <code>ratatui</code> TUI · Built-in LogRotate · SQLite Env Store · Signed APT Repo
+</p>
 
 `rpm` ships as a **single native binary** with zero runtime dependencies (no Node.js or Python required to run the supervisor), an interactive **`ratatui` `monit` TUI**, built-in **log rotation by default**, **SQLite-backed per-instance environment management**, and native **Debian/Ubuntu APT packaging**.
 
@@ -17,6 +24,16 @@ A lightweight, PM2-compatible Linux process manager written in **Rust** for prod
 - **Embedded SQLite Environment Store:** Stores process specs and per-instance environment variables in `~/.rpm/rpm.db` (`0600`, WAL mode, cascade delete) with `rpm env list|set|unset|clear` and in-TUI editing.
 - **Modern `monit` Terminal Cockpit:** Mouse-and-keyboard `ratatui` dashboard with live CPU/memory sparklines, host RAM/load telemetry, streaming searchable logs, SQLite env editor, and LogRotate controls.
 - **Clean Linux Process Supervision:** `setpgid(0, 0)` per child so `SIGTERM -> 5s -> SIGKILL` cleans entire process trees without leaking orphan workers, plus exponential backoff, `--watch`, and `--max-memory-restart`.
+
+---
+
+## Architecture
+
+<p align="center">
+  <img src="docs/images/architecture-overview.png" alt="rpm Split-Brain Architecture: CLI client over ~/.rpm/rpm.sock to rpm __daemon supervising process trees, logs, and SQLite state" width="100%">
+</p>
+
+See [Architecture & Process Supervision](docs/architecture.md) for details on Unix socket security, `setpgid` process groups, and graceful shutdown.
 
 ---
 
@@ -106,6 +123,10 @@ Example `rpm ls` output:
 
 ## Comparison with Other Process Managers
 
+<p align="center">
+  <img src="docs/images/comparison-infographic.png" alt="Process Manager Comparison: Daemon Memory RSS, Cold Startup Latency, and Built-in Stack" width="100%">
+</p>
+
 | Feature | **rpm (`rpm2`)** | **PM2** | **systemd** | **supervisord** | **Forever** | **Overmind / Foreman** |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Implementation / Runtime** | Native Rust binary (zero runtime deps) | Node.js (requires Node + npm) | C (OS init system, root/user unit) | Python (requires Python runtime) | Node.js | Go / Ruby (dev Procfile runner) |
@@ -122,6 +143,10 @@ Example `rpm ls` output:
 | **APT Repository Install** | Yes (`apt install rpm2`) | Needs Node.js + `npm i -g pm2` | Built into Linux distros | `apt install supervisor` | `npm i -g forever` | Manual / Homebrew |
 
 ### Honest Trade-offs — When to Choose What
+
+<p align="center">
+  <img src="docs/images/comparison-decision-guide.png" alt="When to Choose Each Process Manager: rpm (rpm2), PM2, systemd, and Overmind / Foreman" width="100%">
+</p>
 
 - **Choose `rpm` (`rpm2`)** when you want PM2's developer ergonomics (`rpm start`, `rpm ls`, `rpm logs`, `rpm monit`, `ecosystem.config.json`) in a **tiny native Rust binary** without installing Node.js on edge IPCs/servers, with **built-in logrotate** and **SQLite env management** out of the box.
 - **Choose `PM2`** if you specifically rely on Node.js's built-in V8 `cluster` module sharing a single TCP port across workers without `SO_REUSEPORT`.
